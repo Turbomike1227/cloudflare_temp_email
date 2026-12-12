@@ -322,6 +322,18 @@ export const newAddress = async (
                 if (enableRandomSubdomain && attempt < maxAttempts - 1) {
                     continue;
                 }
+                const existId = await c.env.DB.prepare(
+                    `SELECT id FROM address where name = ?`
+                ).bind(address).first<number>("id");
+                if (existId) {
+                    const jwt = await createAddressToken(c, address, existId);
+                    return {
+                        jwt: jwt,
+                        address: address,
+                        password: null,
+                        address_id: existId,
+                    };
+                }
                 throw new Error(msgs.AddressAlreadyExistsMsg)
             }
             // the generic message hides the real cause, so log it for the worker logs
