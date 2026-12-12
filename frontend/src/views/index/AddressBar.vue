@@ -39,19 +39,20 @@ onMounted(async () => {
         <n-card :bordered="false" embedded v-if="!settings.fetched">
             <n-skeleton style="height: 50vh" />
         </n-card>
-        <div v-else-if="settings.address">
-            <n-alert type="info" :show-icon="false" :bordered="false">
-                <AddressSelect>
-                    <template #actions>
-                        <n-button class="address-manage" size="small" tertiary type="primary"
-                            @click="showAddressManage = true">
-                            <n-icon :component="ExchangeAlt" />
-                            {{ t('addressManage') }}
-                        </n-button>
-                    </template>
-                </AddressSelect>
-            </n-alert>
-        </div>
+          <div v-else-if="settings.address">
+         <n-alert type="info" :show-icon="false" :bordered="false">
+             <AddressSelect>
+                 <template #actions>
+                     <n-button class="address-manage" size="small" tertiary type="primary"
+                         @click="showAddressManage = true">
+                         <n-icon :component="ExchangeAlt" />
+                         更换邮箱
+                     </n-button>
+                 </template>
+             </AddressSelect>
+         </n-alert>
+     </div>
+
         <div v-else-if="isTelegram">
             <TelegramAddress />
         </div>
@@ -75,12 +76,10 @@ onMounted(async () => {
                 </n-button>
             </n-card>
         </div>
-                <n-modal v-model:show="showAddressManage" preset="card" :title="t('addressManage')"
-            style="width: 720px;">
-            <TelegramAddress v-if="isTelegram" />
-            <AddressManagement v-else-if="showUserMailboxes" />
-            <Login />
-        </n-modal>
+                     <n-modal v-model:show="showAddressManage" preset="card" title="更换 / 创建新邮箱"
+         style="width: 520px;">
+         <Login />
+     </n-modal>
     </div>
 </template>
 
