@@ -79,7 +79,7 @@ onMounted(async () => {
             style="width: 720px;">
             <TelegramAddress v-if="isTelegram" />
             <AddressManagement v-else-if="showUserMailboxes" />
-            <LocalAddress v-else />
+            <Login />
         </n-modal>
     </div>
 </template>
