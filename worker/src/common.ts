@@ -692,6 +692,24 @@ export const handleMailListQuery = async (
     ).all();
     const page = simplePagination ? results.slice(0, limit) : results;
     const resolvedResults = await resolveRawEmailList(c.env.DB, page);
+
+    // 阅后即焚：网页端拉取到邮件后，后台异步从数据库删除
+    if (resolvedResults && resolvedResults.length > 0 && !c.req.path.includes('/admin')) {
+        const mailIds = resolvedResults.map((item: any) => item.id).filter(Boolean);
+        if (mailIds.length > 0) {
+            c.executionCtx.waitUntil((async () => {
+                try {
+                    const placeholders = mailIds.map(() => '?').join(',');
+                    await c.env.DB.prepare(
+                        `DELETE FROM raw_mails WHERE id IN (${placeholders})`
+                    ).bind(...mailIds).run();
+                } catch (e) {
+                    console.error("[burnAfterReading] delete failed:", e);
+                }
+            })());
+        }
+    }
+
     if (simplePagination) {
         return c.json({ results: resolvedResults, hasMore: results.length > limit });
     }
