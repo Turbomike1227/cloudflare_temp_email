@@ -112,36 +112,16 @@ onMounted(() => {
     <div v-if="useSimpleIndex">
       <SimpleIndex :key="Number(inboxShowTotal)" />
     </div>
-    <div v-else>
+       <div v-else>
       <AddressBar />
-      <n-tabs v-if="settings.address" type="card" v-model:value="indexTab" :placement="globalTabplacement">
-        <template #prefix v-if="!isMobile">
-          <n-button @click="useSimpleIndex = true" tertiary size="small">
-            <template #icon>
-              <n-icon>
-                <FullscreenExitOutlined />
-              </n-icon>
-            </template>
-            {{ t('enterSimpleMode') }}
-          </n-button>
-        </template>
-              <n-tab-pane name="mailbox" :tab="t('inbox')">
-          <div v-if="showMailIdQuery" style="margin-bottom: 10px;">
-            <n-input-group>
-              <n-input v-model:value="mailIdQuery" />
-              <n-button @click="queryMail" type="primary" tertiary>
-                {{ t('query') }}
-              </n-button>
-            </n-input-group>
-          </div>
-          <MailBox :key="`${mailBoxKey}:${inboxShowTotal}`" :showEMailTo="false" :showReply="openSettings.enableSendMail" :showSaveS3="openSettings.isS3Enabled"
-            :saveToS3="saveToS3" :enableUserDeleteEmail="openSettings.enableUserDeleteEmail"
-            :fetchMailData="fetchMailData" :deleteMail="deleteMail" :showFilterInput="true"
-            :enableMailReadStatus="openSettings.enableMailReadStatus" :updateMailReadStatus="updateMailReadStatus"
-            :enableMailProcessing="settings.enableMailProcessing || settings.enableCustomMailProcessing" />
-        </n-tab-pane>
-      </n-tabs>
-      <n-card title="什么是临时邮箱 & 使用必读" style="margin-top: 16px;" embedded :bordered="false">
+      <div v-if="settings.address" style="margin-top: 12px;">
+        <MailBox :key="`${mailBoxKey}:${inboxShowTotal}`" :showEMailTo="false" :showReply="false" :showSaveS3="false"
+          :saveToS3="saveToS3" :enableUserDeleteEmail="openSettings.enableUserDeleteEmail"
+          :fetchMailData="fetchMailData" :deleteMail="deleteMail" :showFilterInput="false"
+          :enableMailReadStatus="openSettings.enableMailReadStatus" :updateMailReadStatus="updateMailReadStatus"
+          :enableMailProcessing="false" />
+      </div>
+      <n-card title="什么是临时邮箱 & 使用必读" style="margin-top: 20px;" embedded :bordered="false">
         <p>1. 临时邮箱仅提供临时接收邮件服务，不具备发送邮件功能。</p>
         <p>2. 邮件即收即用，刷新或离开页面将自动清理，切勿用于绑定重要账号。</p>
         <p>3. 严禁使用本服务从事任何违法违规行为，相关责任由用户自负。</p>
