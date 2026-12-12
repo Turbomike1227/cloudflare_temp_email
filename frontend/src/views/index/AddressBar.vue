@@ -75,7 +75,7 @@ onMounted(async () => {
                 </n-button>
             </n-card>
         </div>
-        <AddressCredentialModal v-model:show="showAddressCredential" :address="settings.address" :jwt="jwt"
+        <AddressCredentialModal v-model:show="false" :address="settings.address" :jwt="jwt"
             :address-password="addressPassword" />
         <n-modal v-model:show="showAddressManage" preset="card" :title="t('addressManage')"
             style="width: 720px;">
