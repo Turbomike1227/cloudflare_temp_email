@@ -77,7 +77,7 @@ const changeLocale = async (lang) => {
     const targetFullPath = replaceLocaleInFullPath(currentFullPath, lang);
 
     if (lang === locale.value && targetFullPath === currentFullPath) {
-        showMobileMenu.value = false;
+        MobileMenu.value = false;
         return;
     }
 
@@ -147,7 +147,7 @@ const menuOptions = computed(() => [
             }
         ),
         key: "user",
-        show: showUserSystem.value && !isTelegram.value
+        show: false
     },
     {
         label: () => h(
