@@ -115,6 +115,10 @@ watch(route, () => {
 })
 
 onMounted(() => {
+  if (window.location.hostname === 'admin.599770.xyz') {
+    window.location.replace('/admin');
+    return;
+  }
   window.addEventListener('manual-refresh-mail', queryMail);
   window.addEventListener('beforeunload', () => {
     sessionStorage.setItem('is_reloading', '1');
@@ -122,6 +126,7 @@ onMounted(() => {
   if (!sessionStorage.getItem('is_reloading') && performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
     clearCurrentMailsOnClose();
   }
+
   sessionStorage.removeItem('is_reloading');
 
   if (route.query.mail_id) {
