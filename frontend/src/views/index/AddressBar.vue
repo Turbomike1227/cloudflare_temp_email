@@ -69,9 +69,9 @@ onMounted(async () => {
                 <Login />
                       </n-card>
         </div>
-                     <n-modal v-model:show="showAddressManage" preset="card" title="更换 / 创建新邮箱"
+                    <n-modal v-model:show="showAddressManage" preset="card" title="更换 / 创建新邮箱"
          style="width: 520px;">
-         <Login />
+         <Login :bindUserAddress="async () => { showAddressManage = false; }" />
      </n-modal>
     </div>
 </template>
