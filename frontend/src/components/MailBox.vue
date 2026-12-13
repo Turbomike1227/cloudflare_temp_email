@@ -408,83 +408,25 @@ onBeforeUnmount(() => {
 <template>
   <div>
     <div v-if="!isMobile" class="left">
-<n-split class="left" direction="horizontal" disabled :resize-trigger-size="1"
-  :size="0.3" v-if="!mailListView || curMail">
-        <template #1>
-          <div class="mail-list-scroll mail-list-compact">
-            <n-list hoverable clickable>
-              <n-list-item v-for="row in data" v-bind:key="row.id" @click="() => clickRow(row)"
-                :class="[mailItemClass(row), { 'mail-list-unread': enableMailReadStatus && row.is_unread === 1 }]">
-                <template #prefix v-if="multiActionMode">
-                  <n-checkbox v-model:checked="row.checked" @click.stop />
-                </template>
-                <MailSummary :mail="row" :showEMailTo="showEMailTo" :enableMailReadStatus="enableMailReadStatus"
-                  :previewLineClamp="mailListPreviewLineClampValue" />
-              </n-list-item>
-            </n-list>
-          </div>
-        </template>
-        <template #2>
-          <div v-if="curMail" style="margin: 8px;">
-            <n-flex justify="space-between" align="center">
-              <n-space :wrap="false" align="center">
-                <n-button v-if="mailListView" @click="curMail = null" text size="small">
-                  <template #icon>
-                    <n-icon>
-                      <ArrowBackIosNewFilled />
-                    </n-icon>
-                  </template>
-                  {{ t('backToList') }}
-                </n-button>
-                <n-button @click="prevMail" :disabled="!canGoPrevMail" text size="small">
-                  <template #icon>
-                    <n-icon>
-                      <ArrowBackIosNewFilled />
-                    </n-icon>
-                  </template>
-                  {{ t('prevMail') }}
-                </n-button>
-              </n-space>
-              <n-button @click="nextMail" :disabled="!canGoNextMail" text size="small" icon-placement="right">
-                <template #icon>
-                  <n-icon>
-                    <ArrowForwardIosFilled />
-                  </n-icon>
-                </template>
-                {{ t('nextMail') }}
-              </n-button>
-            </n-flex>
-          </div>
-          <n-card :bordered="false" v-if="curMail" class="mail-item" :title="mailTranslation?.subject ?? curMail.subject"
-            style="overflow: auto; max-height: 360px; min-height: 240px;">
-            <MailContentRenderer v-model:translation="mailTranslation" :mail="curMail" :showEMailTo="showEMailTo"
-              :enableUserDeleteEmail="enableUserDeleteEmail" :showReply="showReply" :showSaveS3="showSaveS3"
-              :enableMailReadStatus="enableMailReadStatus" :onUpdateMailReadStatus="toggleCurrentMailUnread"
-              :enableMailProcessing="enableMailProcessing"
-              :onDelete="deleteMail" :onReply="replyMail" :onForward="forwardMail" :onSaveToS3="saveToS3Proxy" />
-          </n-card>
-          <n-card :bordered="false" embedded class="mail-item" v-else style="height: 260px;">
-            <n-result status="info" :title="page === 1 && !rawData.length ? t('emptyInbox') : t('pleaseSelectMail')">
-              <template #icon>
-                <n-icon :component="InboxRound" :size="48" />
-              </template>
-            </n-result>
-          </n-card>
-        </template>
-      </n-split>
-      <div v-else class="mail-list-scroll mail-list-compact">
-        <n-list hoverable clickable>
-          <n-list-item v-for="row in data" v-bind:key="row.id" @click="() => clickRow(row)"
-            :class="[mailItemClass(row), { 'mail-list-unread': enableMailReadStatus && row.is_unread === 1 }]">
-            <template #prefix v-if="multiActionMode">
-              <n-checkbox v-model:checked="row.checked" @click.stop />
-            </template>
-            <MailSummary :mail="row" :showEMailTo="showEMailTo" :enableMailReadStatus="enableMailReadStatus"
-              :previewLineClamp="mailListPreviewLineClampValue" />
+      <n-card :bordered="false" embedded v-if="!curMail" style="min-height: 180px; display: flex; align-items: center; justify-content: center;">
+        <n-list hoverable clickable v-if="data.length > 0" style="width: 100%;">
+          <n-list-item v-for="row in data" :key="row.id" @click="() => clickRow(row)">
+            <MailSummary :mail="row" :showEMailTo="false" :enableMailReadStatus="enableMailReadStatus" :previewLineClamp="1" />
           </n-list-item>
         </n-list>
-      </div>
+        <n-empty v-else description="服务运行正常，请耐心等待系统处理您的来信..." />
+      </n-card>
+      <n-card :bordered="false" v-else class="mail-item" :title="mailTranslation?.subject ?? curMail.subject">
+        <template #header-extra>
+          <n-button size="small" tertiary type="primary" @click="curMail = null">返回收件箱列表</n-button>
+        </template>
+        <MailContentRenderer v-model:translation="mailTranslation" :mail="curMail" :showEMailTo="false"
+          :enableUserDeleteEmail="enableUserDeleteEmail" :showReply="false" :showSaveS3="false"
+          :enableMailReadStatus="enableMailReadStatus" :onUpdateMailReadStatus="toggleCurrentMailUnread"
+          :enableMailProcessing="false" :onDelete="deleteMail" />
+      </n-card>
     </div>
+
     <div class="left" v-else>
          <div v-if="showFilterInput" style="padding: 0 10px; margin-top: 8px; margin-bottom: 10px;">
         <n-input v-model:value="localFilterKeyword"
