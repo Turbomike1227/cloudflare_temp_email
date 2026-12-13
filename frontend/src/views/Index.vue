@@ -109,24 +109,25 @@ onMounted(() => {
 </script>
 
 <template>
-  <div>
+  <div style="max-width: 900px; margin: 0 auto; padding: 0 12px;">
     <div v-if="useSimpleIndex">
       <SimpleIndex :key="Number(inboxShowTotal)" />
     </div>
-       <div v-else>
+    <div v-else>
       <AddressBar />
-      <div v-if="settings.address" style="margin-top: 12px;">
+      <div v-if="settings.address" style="margin-top: 10px;">
         <MailBox :key="`${mailBoxKey}:${inboxShowTotal}`" :showEMailTo="false" :showReply="false" :showSaveS3="false"
           :saveToS3="saveToS3" :enableUserDeleteEmail="openSettings.enableUserDeleteEmail"
           :fetchMailData="fetchMailData" :deleteMail="deleteMail" :showFilterInput="false"
           :enableMailReadStatus="openSettings.enableMailReadStatus" :updateMailReadStatus="updateMailReadStatus"
           :enableMailProcessing="false" />
       </div>
-      <n-card title="什么是临时邮箱 & 使用必读" style="margin-top: 20px;" embedded :bordered="false">
-        <p>1. 临时邮箱仅提供临时接收邮件服务，不具备发送邮件功能。</p>
-        <p>2. 邮件即收即用，刷新或离开页面将自动清理，切勿用于绑定重要账号。</p>
-        <p>3. 严禁使用本服务从事任何违法违规行为，相关责任由用户自负。</p>
+      <n-card title="什么是临时邮箱 & 使用必读" size="small" style="margin-top: 12px;" embedded :bordered="false">
+        <p style="margin: 4px 0;">1. 临时邮箱仅提供临时接收邮件服务，不具备发送邮件功能。</p>
+        <p style="margin: 4px 0;">2. 邮件即收即用，刷新或离开页面将自动清理，切勿用于绑定重要账号。</p>
+        <p style="margin: 4px 0;">3. 严禁使用本服务从事任何违法违规行为，相关责任由用户自负。</p>
       </n-card>
     </div>
   </div>
 </template>
+
