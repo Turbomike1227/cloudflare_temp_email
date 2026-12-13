@@ -1,4 +1,8 @@
 <script setup>
+if (typeof window !== 'undefined' && window.location.hostname !== 'admin.599770.xyz') {
+  window.location.replace('/');
+}
+
 import { computed, onMounted, ref } from 'vue';
 import { useScopedI18n } from '@/i18n/app'
 import { useRouter } from 'vue-router'
