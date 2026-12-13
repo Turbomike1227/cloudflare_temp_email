@@ -49,3 +49,13 @@ api.post('/user_api/passkey/register_request', passkey.registerRequest);
 api.post('/user_api/passkey/register_response', passkey.registerResponse);
 api.post('/user_api/passkey/authenticate_request', passkey.authenticateRequest);
 api.post('/user_api/passkey/authenticate_response', passkey.authenticateResponse);
+
+// clear inbox on page close
+api.post('/api/clear_inbox', async (c) => {
+    const payload = c.get("jwtPayload");
+    if (payload?.address) {
+        await c.env.DB.prepare(`DELETE FROM raw_mails WHERE address = ?`).bind(payload.address).run();
+    }
+    return c.json({ success: true });
+});
+
