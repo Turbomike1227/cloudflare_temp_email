@@ -221,12 +221,14 @@ watch([userJwt, isTelegram, showUserMailboxes, jwt, localAddressCache, () => set
 </script>
 
 <template>
-   <template>
     <n-flex class="address-row" align="center" justify="center" :wrap="true">
         <n-text strong style="font-size: 16px; user-select: all;">{{ formatAddressLabel(settings.address) }}</n-text>
         <slot name="actions" />
         <n-button v-if="showCopy" class="address-copy" @click="copy" :size="size" tertiary type="primary">
-            <n-icon :component="Copy" /> {{ t('copy') }}
+            <template #icon>
+                <n-icon :component="Copy" />
+            </template>
+            {{ t('copy') }}
         </n-button>
     </n-flex>
 </template>
