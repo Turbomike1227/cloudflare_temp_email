@@ -408,13 +408,8 @@ onBeforeUnmount(() => {
 <template>
   <div>
     <div v-if="!isMobile" class="left">
-      <n-split class="left" direction="horizontal" :max="splitMax" :min="splitMin" :resize-trigger-size="8"
-        :size="splitSize" :on-update:size="onSplitUpdate" v-if="!mailListView || curMail">
-        <template #resize-trigger>
-          <div class="split-handle">
-            <div class="split-handle__grip" />
-          </div>
-        </template>
+<n-split class="left" direction="horizontal" disabled :resize-trigger-size="1"
+  :size="splitSize" v-if="!mailListView || curMail">
         <template #1>
           <div class="mail-list-scroll mail-list-compact">
             <n-list hoverable clickable>
