@@ -67,14 +67,7 @@ onMounted(async () => {
                     <span>{{ t('fetchAddressError') }}</span>
                 </n-alert>
                 <Login />
-                <n-divider v-if="showUserSystem" />
-                <n-button v-if="showUserSystem" @click="onUserLogin" type="primary" block secondary strong>
-                    <template #icon>
-                        <n-icon :component="User" />
-                    </template>
-                    {{ t('userCenter') }}
-                </n-button>
-            </n-card>
+                      </n-card>
         </div>
                      <n-modal v-model:show="showAddressManage" preset="card" title="更换 / 创建新邮箱"
          style="width: 520px;">
