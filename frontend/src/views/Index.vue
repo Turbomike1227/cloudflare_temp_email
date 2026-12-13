@@ -19,7 +19,7 @@ import Attachment from './index/Attachment.vue';
 import About from './common/About.vue';
 import SimpleIndex from './index/SimpleIndex.vue';
 
-const { loading, settings, openSettings, indexTab, globalTabplacement, useSimpleIndex, inboxShowTotal } = useGlobalState()
+const { jwt, loading, settings, openSettings, indexTab, globalTabplacement, useSimpleIndex, inboxShowTotal } = useGlobalState()
 const message = useMessage()
 const route = useRoute()
 const isMobile = useIsMobile()
@@ -90,6 +90,22 @@ const queryMail = () => {
   mailBoxKey.value = Date.now();
 }
 
+const clearCurrentMailsOnClose = () => {
+  if (!jwt.value) return;
+  const apiBase = import.meta.env.VITE_API_BASE || '';
+  fetch(`${apiBase}/api/clear_inbox`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${jwt.value}`,
+      'Content-Type': 'application/json'
+    },
+    keepalive: true
+  }).catch(() => {});
+  jwt.value = '';
+  localStorage.removeItem('jwt');
+  localStorage.removeItem('LocalAddressCache');
+};
+
 watch(route, () => {
   if (!route.query.mail_id) {
     showMailIdQuery.value = false;
@@ -100,6 +116,14 @@ watch(route, () => {
 
 onMounted(() => {
   window.addEventListener('manual-refresh-mail', queryMail);
+  window.addEventListener('beforeunload', () => {
+    sessionStorage.setItem('is_reloading', '1');
+  });
+  if (!sessionStorage.getItem('is_reloading') && performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
+    clearCurrentMailsOnClose();
+  }
+  sessionStorage.removeItem('is_reloading');
+
   if (route.query.mail_id) {
     showMailIdQuery.value = true;
     mailIdQuery.value = route.query.mail_id;
@@ -122,12 +146,13 @@ onMounted(() => {
           :enableMailReadStatus="openSettings.enableMailReadStatus" :updateMailReadStatus="updateMailReadStatus"
           :enableMailProcessing="false" />
       </div>
-      <n-card title="什么是临时邮箱 & 使用必读" size="small" style="margin-top: 12px;" embedded :bordered="false">
+      <n-card title="什么是临时邮箱 & 使用必读" size="small" style="margin-top: 12px; text-align: left;" embedded :bordered="false">
         <p style="margin: 4px 0;">1. 临时邮箱仅提供临时接收邮件服务，不具备发送邮件功能。</p>
-        <p style="margin: 4px 0;">2. 邮件即收即用，刷新或离开页面将自动清理，切勿用于绑定重要账号。</p>
+        <p style="margin: 4px 0;">2. 邮件即收即用，关闭网页后再次打开将自动清理，切勿用于绑定重要账号。</p>
         <p style="margin: 4px 0;">3. 严禁使用本服务从事任何违法违规行为，相关责任由用户自负。</p>
       </n-card>
     </div>
   </div>
 </template>
+
 
