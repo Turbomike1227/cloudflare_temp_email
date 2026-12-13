@@ -362,13 +362,7 @@ onMounted(async () => {
                     </n-form>
                 </n-spin>
             </n-tab-pane>
-            <n-tab-pane name="help" :tab="t('help')">
-                <n-alert :show-icon="false" :bordered="false">
-                    <span>{{ t('pleaseGetNewEmail') }}</span>
-                </n-alert>
-                <AdminContact />
-            </n-tab-pane>
-        </n-tabs>
+                   </n-tabs>
     </div>
 </template>
 
