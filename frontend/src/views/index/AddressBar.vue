@@ -1,37 +1,48 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref, watch } from 'vue'
 import { useScopedI18n } from '@/i18n/app'
 import { useRouter } from 'vue-router'
-import { User, ExchangeAlt } from '@vicons/fa'
+import { ExchangeAlt } from '@vicons/fa'
 
 import { useGlobalState } from '../../store'
 import { api } from '../../api'
 import Login from '../common/Login.vue'
 import TelegramAddress from './TelegramAddress.vue'
-import LocalAddress from './LocalAddress.vue'
 import AddressManagement from '../user/AddressManagement.vue'
 import { getRouterPathWithLang } from '../../utils'
 import AddressSelect from '../../components/AddressSelect.vue'
-import AddressCredentialModal from '../../components/AddressCredentialModal.vue'
 
 const router = useRouter()
 
 const {
-    jwt, settings, showAddressCredential,
-    isTelegram, addressPassword, showUserSystem, showUserMailboxes
+    jwt, settings,
+    isTelegram, showUserMailboxes
 } = useGlobalState()
 
 const { locale, t } = useScopedI18n('views.index.AddressBar')
 
 const showAddressManage = ref(false)
+const autoRefresh = ref(false)
+let timer = null
 
-const onUserLogin = async () => {
-    await router.push(getRouterPathWithLang("/user", locale.value))
+const triggerRefresh = () => {
+    window.dispatchEvent(new Event('manual-refresh-mail'))
 }
+
+watch(autoRefresh, (val) => {
+    if (timer) clearInterval(timer)
+    if (val) {
+        timer = setInterval(triggerRefresh, 5000)
+    }
+})
 
 onMounted(async () => {
     await api.getSettings();
 });
+
+onUnmounted(() => {
+    if (timer) clearInterval(timer)
+})
 </script>
 
 <template>
@@ -39,20 +50,28 @@ onMounted(async () => {
         <n-card :bordered="false" embedded v-if="!settings.fetched">
             <n-skeleton style="height: 50vh" />
         </n-card>
-          <div v-else-if="settings.address">
-         <n-alert type="info" :show-icon="false" :bordered="false">
-             <AddressSelect>
-                 <template #actions>
-                     <n-button class="address-manage" size="small" tertiary type="primary"
-                         @click="showAddressManage = true">
-                         <n-icon :component="ExchangeAlt" />
-                         更换邮箱
-                     </n-button>
-                 </template>
-             </AddressSelect>
-         </n-alert>
-     </div>
-
+        <div v-else-if="settings.address">
+            <n-alert type="info" :show-icon="false" :bordered="false">
+                <n-flex align="center" justify="center" :wrap="true" :size="8">
+                    <AddressSelect>
+                        <template #actions>
+                            <n-button class="address-manage" size="small" tertiary type="primary"
+                                @click="showAddressManage = true">
+                                <n-icon :component="ExchangeAlt" />
+                                更换邮箱
+                            </n-button>
+                        </template>
+                    </AddressSelect>
+                    <n-button size="small" tertiary type="primary" @click="triggerRefresh">
+                        刷新
+                    </n-button>
+                    <n-switch v-model:value="autoRefresh" size="small" :round="false">
+                        <template #checked>自动刷新中</template>
+                        <template #unchecked>自动刷新</template>
+                    </n-switch>
+                </n-flex>
+            </n-alert>
+        </div>
         <div v-else-if="isTelegram">
             <TelegramAddress />
         </div>
@@ -67,12 +86,12 @@ onMounted(async () => {
                     <span>{{ t('fetchAddressError') }}</span>
                 </n-alert>
                 <Login />
-                      </n-card>
+            </n-card>
         </div>
-                    <n-modal v-model:show="showAddressManage" preset="card" title="更换 / 创建新邮箱"
-         style="width: 520px;">
-         <Login :bindUserAddress="async () => { showAddressManage = false; }" />
-     </n-modal>
+        <n-modal v-model:show="showAddressManage" preset="card" title="更换 / 创建新邮箱"
+            style="width: 520px;">
+            <Login :bindUserAddress="async () => { showAddressManage = false; }" />
+        </n-modal>
     </div>
 </template>
 
@@ -99,5 +118,4 @@ onMounted(async () => {
     flex: 0 0 auto;
     white-space: nowrap;
 }
-
 </style>
