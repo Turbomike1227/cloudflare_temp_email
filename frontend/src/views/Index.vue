@@ -99,6 +99,7 @@ watch(route, () => {
 })
 
 onMounted(() => {
+  window.addEventListener('manual-refresh-mail', queryMail);
   if (route.query.mail_id) {
     showMailIdQuery.value = true;
     mailIdQuery.value = route.query.mail_id;
