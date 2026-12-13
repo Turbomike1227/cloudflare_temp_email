@@ -1,5 +1,6 @@
 <script setup>
 import { ref, onMounted, computed, watch } from 'vue'
+import { useLocalStorage } from '@vueuse/core'
 import { useScopedI18n } from '@/i18n/app'
 import { useRouter } from 'vue-router'
 import { NewLabelOutlined, EmailOutlined, RedeemOutlined } from '@vicons/material'
@@ -53,8 +54,8 @@ const credential = ref('')
 const emailName = ref("")
 const emailDomain = ref("")
 const cfToken = ref("")
-const subdomainMode = ref("normal")
-const customSubdomain = ref("")
+const subdomainMode = useLocalStorage("last_subdomain_mode", "normal")
+const customSubdomain = useLocalStorage("last_custom_subdomain", "")
 const expiryMode = ref("never")
 const expiresAt = ref(null)
 const expiryOptions = computed(() => [
