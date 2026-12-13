@@ -162,21 +162,13 @@ html:lang(ar) body {
 
 .main {
   height: auto;
-}
-</style>
-
   text-align: center;
 }
 
-.n-grid {
-  height: 100%;
-}
-
-.n-gi {
-  height: 100%;
-}
-
+.n-grid,
+.n-gi,
 .n-space {
-  height: 100%;
+  height: auto;
 }
 </style>
+
