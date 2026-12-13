@@ -51,7 +51,7 @@ const {
 
 const tabValue = ref('register')
 const credential = ref('')
-const emailName = ref("")
+const emailName = useLocalStorage("last_email_name", "")
 const emailDomain = ref("")
 const cfToken = ref("")
 const subdomainMode = useLocalStorage("last_subdomain_mode", "normal")
