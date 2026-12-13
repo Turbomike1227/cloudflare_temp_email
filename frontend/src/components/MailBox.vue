@@ -409,7 +409,7 @@ onBeforeUnmount(() => {
   <div>
     <div v-if="!isMobile" class="left">
 <n-split class="left" direction="horizontal" disabled :resize-trigger-size="1"
-  :size="splitSize" v-if="!mailListView || curMail">
+  :size="0.3" v-if="!mailListView || curMail">
         <template #1>
           <div class="mail-list-scroll mail-list-compact">
             <n-list hoverable clickable>
@@ -456,17 +456,17 @@ onBeforeUnmount(() => {
             </n-flex>
           </div>
           <n-card :bordered="false" v-if="curMail" class="mail-item" :title="mailTranslation?.subject ?? curMail.subject"
-            style="overflow: auto; max-height: 100vh;">
+            style="overflow: auto; max-height: 360px; min-height: 240px;">
             <MailContentRenderer v-model:translation="mailTranslation" :mail="curMail" :showEMailTo="showEMailTo"
               :enableUserDeleteEmail="enableUserDeleteEmail" :showReply="showReply" :showSaveS3="showSaveS3"
               :enableMailReadStatus="enableMailReadStatus" :onUpdateMailReadStatus="toggleCurrentMailUnread"
               :enableMailProcessing="enableMailProcessing"
               :onDelete="deleteMail" :onReply="replyMail" :onForward="forwardMail" :onSaveToS3="saveToS3Proxy" />
           </n-card>
-          <n-card :bordered="false" embedded class="mail-item" v-else>
+          <n-card :bordered="false" embedded class="mail-item" v-else style="height: 260px;">
             <n-result status="info" :title="page === 1 && !rawData.length ? t('emptyInbox') : t('pleaseSelectMail')">
               <template #icon>
-                <n-icon :component="InboxRound" :size="100" />
+                <n-icon :component="InboxRound" :size="48" />
               </template>
             </n-result>
           </n-card>
@@ -539,6 +539,13 @@ onBeforeUnmount(() => {
 <style scoped>
 .left {
   text-align: start;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+.mail-list-compact :deep(.n-list-item) {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
 }
 
 .center {
@@ -560,7 +567,7 @@ onBeforeUnmount(() => {
 }
 
 .mail-item {
-  height: 100%;
+  height: auto;
 }
 
 :deep(.mail-item .n-card-header__main) {
