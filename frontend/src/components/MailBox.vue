@@ -414,7 +414,15 @@ onBeforeUnmount(() => {
             <MailSummary :mail="row" :showEMailTo="false" :enableMailReadStatus="enableMailReadStatus" :previewLineClamp="1" />
           </n-list-item>
         </n-list>
-        <n-empty v-else description="服务运行正常，请耐心等待系统处理您的来信..." />
+        <div v-else class="inbox-waiting" role="status">
+          <div class="inbox-waiting__art" aria-hidden="true">
+            <span class="inbox-waiting__glow"></span>
+            <n-icon :component="InboxRound" class="inbox-waiting__icon" />
+            <span class="inbox-waiting__dot inbox-waiting__dot--one"></span>
+            <span class="inbox-waiting__dot inbox-waiting__dot--two"></span>
+          </div>
+          <div class="inbox-waiting__title">{{ t('emptyInbox') }}</div>
+        </div>
       </n-card>
       <n-card :bordered="false" v-else class="mail-item" :title="mailTranslation?.subject ?? curMail.subject">
         <template #header-extra>
@@ -479,6 +487,44 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
+.inbox-waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 180px;
+  width: 100%;
+  color: #718198;
+}
+.inbox-waiting__art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 72px;
+  color: #168c83;
+}
+.inbox-waiting__icon { font-size: 54px; opacity: .9; animation: inbox-float 2.8s ease-in-out infinite; }
+.inbox-waiting__glow {
+  position: absolute; inset: 14px 7px 0;
+  border-radius: 50%; background: radial-gradient(ellipse, rgba(32, 174, 157, .2), transparent 70%);
+  animation: inbox-pulse 2.4s ease-out infinite;
+}
+.inbox-waiting__dot {
+  position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  background: #63c9b6; box-shadow: 0 0 0 4px rgba(99,201,182,.13);
+  animation: inbox-twinkle 2s ease-in-out infinite;
+}
+.inbox-waiting__dot--one { top: 7px; right: 10px; }
+.inbox-waiting__dot--two { top: 24px; left: 3px; animation-delay: .8s; }
+.inbox-waiting__title { font-size: 14px; font-weight: 600; }
+@keyframes inbox-float { 0%,100% { transform: translateY(1px); } 50% { transform: translateY(-4px); } }
+@keyframes inbox-pulse { 0%,100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.08); } }
+@keyframes inbox-twinkle { 0%,100% { opacity: .45; transform: scale(.8); } 50% { opacity: 1; transform: scale(1.15); } }
+@media (prefers-reduced-motion: reduce) {
+  .inbox-waiting__icon, .inbox-waiting__glow, .inbox-waiting__dot { animation: none; }
+}
 .left {
   text-align: start;
   padding-left: 0 !important;
