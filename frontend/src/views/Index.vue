@@ -142,7 +142,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <div style="max-width: 900px; margin: 0 auto; padding: 0 12px;">
+  <div id="mailbox" style="max-width: 900px; margin: 0 auto; padding: 0 12px;">
     <div v-if="useSimpleIndex">
       <SimpleIndex :key="Number(inboxShowTotal)" />
     </div>
@@ -155,7 +155,7 @@ onMounted(() => {
           :enableMailReadStatus="openSettings.enableMailReadStatus" :updateMailReadStatus="updateMailReadStatus"
           :enableMailProcessing="false" />
       </div>
-      <n-card title="{{ isChinese ? '什么是临时邮箱 & 使用必读' : 'About temporary email · Important' }}" size="small" style="margin-top: 12px; text-align: left;" embedded :bordered="false">
+      <n-card :title="isChinese ? '什么是临时邮箱 & 使用必读' : 'About temporary email · Important'" size="small" style="margin-top: 12px; text-align: left;" embedded :bordered="false">
         <p style="margin: 4px 0;">{{ isChinese ? '1. 临时邮箱仅提供临时接收邮件服务，不具备发送邮件功能。' : '1. This temporary inbox is for receiving email only; sending is not available.' }}</p>
         <p style="margin: 4px 0;">{{ isChinese ? '2. 邮件即收即用，关闭网页后再次打开将自动清理，切勿用于绑定重要账号。' : '2. Use messages promptly. Reopening the page may clear the inbox; do not link important accounts.' }}</p>
         <p style="margin: 4px 0;">{{ isChinese ? '3. 严禁使用本服务从事任何违法违规行为，相关责任由用户自负。' : '3. Do not use this service unlawfully. You are responsible for your use.' }}</p>
@@ -197,7 +197,7 @@ onMounted(() => {
         </article>
         <aside class="privacy-note">
           <h2>{{ isChinese ? '使用前请了解' : 'Before you use temporary email' }}</h2>
-          <p>{{ isChinese ? '临时邮箱不适合接收敏感信息或长期保存的邮件。不要用它注册需要找回、续费或承载个人资料的重要账号。请遵守当地法律及目标网站的服务条款。' : 'Do not use a temporary inbox for sensitive information or long-term storage. Avoid accounts that need recovery, renewals or personal records. Follow local laws and the target site\\'s terms.' }}</p>
+          <p>{{ isChinese ? '临时邮箱不适合接收敏感信息或长期保存的邮件。不要用它注册需要找回、续费或承载个人资料的重要账号。请遵守当地法律及目标网站的服务条款。' : 'Do not use a temporary inbox for sensitive information or long-term storage. Avoid accounts that need recovery, renewals or personal records. Follow local laws and the terms of the target site.' }}</p>
         </aside>
       </div>
 
@@ -206,7 +206,7 @@ onMounted(() => {
         <details><summary>{{ isChinese ? '临时邮箱可以接收验证码吗？' : 'Can I receive verification codes?' }}</summary><p>{{ isChinese ? '可以尝试接收发往当前邮箱地址的验证码和确认邮件。不同网站可能会限制一次性邮箱，是否接受由对方平台决定。' : 'You can receive codes and confirmation emails sent to the address. Some websites block disposable email providers, so acceptance depends on that service.' }}</p></details>
         <details><summary>{{ isChinese ? '使用临时邮箱需要注册吗？' : 'Do I need to sign up?' }}</summary><p>{{ isChinese ? '当前页面提供免注册的临时收件体验。按页面提示生成地址并查看收件箱即可。' : 'No. Generate an address on this page and check the inbox.' }}</p></details>
         <details><summary>{{ isChinese ? '临时邮箱适合绑定重要账号吗？' : 'Should I use it for an important account?' }}</summary><p>{{ isChinese ? '不适合。临时邮箱可能会失效或被清理，请使用你能长期访问的个人邮箱处理重要账号、密码重置和账单通知。' : 'No. Temporary addresses may expire or be cleared. Use an inbox you control long-term for important accounts, password resets and billing.' }}</p></details>
-        <details><summary>{{ isChinese ? '邮件多久会删除？' : 'When are emails deleted?' }}</summary><p>{{ isChinese ? '邮箱及邮件的保留和清理规则以服务实际设置为准。请勿把临时收件箱当作长期邮件存储空间。' : 'Retention depends on the service\\'s current settings. Do not use a temporary inbox for long-term email storage.' }}</p></details>
+        <details><summary>{{ isChinese ? '邮件多久会删除？' : 'When are emails deleted?' }}</summary><p>{{ isChinese ? '邮箱及邮件的保留和清理规则以服务实际设置为准。请勿把临时收件箱当作长期邮件存储空间。' : 'Retention depends on the current service settings. Do not use a temporary inbox for long-term email storage.' }}</p></details>
       </div>
     </section>
     <footer class="seo-footer">{{ isChinese ? '599770.xyz · 免费临时邮箱与一次性邮箱收件箱' : '599770.xyz · Free temporary email and disposable inbox' }}</footer>
