@@ -2,6 +2,8 @@
 import { defineAsyncComponent, onMounted, watch } from 'vue'
 import { useScopedI18n } from '@/i18n/app'
 import { useRoute } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import { computed } from 'vue'
 
 import { useGlobalState } from '../store'
 import { api } from '../api'
@@ -22,6 +24,8 @@ import SimpleIndex from './index/SimpleIndex.vue';
 const { jwt, loading, settings, openSettings, indexTab, globalTabplacement, useSimpleIndex, inboxShowTotal } = useGlobalState()
 const message = useMessage()
 const route = useRoute()
+const { locale } = useI18n({ useScope: 'global' })
+const isChinese = computed(() => String(locale.value).startsWith('zh'))
 const isMobile = useIsMobile()
 
 const SendMail = defineAsyncComponent(() => {
@@ -151,61 +155,61 @@ onMounted(() => {
           :enableMailReadStatus="openSettings.enableMailReadStatus" :updateMailReadStatus="updateMailReadStatus"
           :enableMailProcessing="false" />
       </div>
-      <n-card title="什么是临时邮箱 & 使用必读" size="small" style="margin-top: 12px; text-align: left;" embedded :bordered="false">
-        <p style="margin: 4px 0;">1. 临时邮箱仅提供临时接收邮件服务，不具备发送邮件功能。</p>
-        <p style="margin: 4px 0;">2. 邮件即收即用，关闭网页后再次打开将自动清理，切勿用于绑定重要账号。</p>
-        <p style="margin: 4px 0;">3. 严禁使用本服务从事任何违法违规行为，相关责任由用户自负。</p>
+      <n-card title="{{ isChinese ? '什么是临时邮箱 & 使用必读' : 'About temporary email · Important' }}" size="small" style="margin-top: 12px; text-align: left;" embedded :bordered="false">
+        <p style="margin: 4px 0;">{{ isChinese ? '1. 临时邮箱仅提供临时接收邮件服务，不具备发送邮件功能。' : '1. This temporary inbox is for receiving email only; sending is not available.' }}</p>
+        <p style="margin: 4px 0;">{{ isChinese ? '2. 邮件即收即用，关闭网页后再次打开将自动清理，切勿用于绑定重要账号。' : '2. Use messages promptly. Reopening the page may clear the inbox; do not link important accounts.' }}</p>
+        <p style="margin: 4px 0;">{{ isChinese ? '3. 严禁使用本服务从事任何违法违规行为，相关责任由用户自负。' : '3. Do not use this service unlawfully. You are responsible for your use.' }}</p>
       </n-card>
     </div>
     <section class="seo-content" aria-labelledby="intro-title">
       <header class="seo-hero">
-        <span class="eyebrow">599770.xyz · 免费在线服务</span>
-        <h1 id="intro-title">免费临时邮箱，快速接收验证码</h1>
-        <p class="lead">无需注册，立即生成一次性邮箱地址。用于接收注册确认、登录验证码和临时通知，减少真实邮箱暴露与后续垃圾邮件。</p>
-        <a class="jump-link" href="#mailbox">立即创建临时邮箱 ↓</a>
+        <span class="eyebrow">{{ isChinese ? '599770.xyz · 免费在线服务' : '599770.xyz · Free online service' }}</span>
+        <h1 id="intro-title">{{ isChinese ? '免费临时邮箱，快速接收验证码' : 'Free temporary email for verification codes' }}</h1>
+        <p class="lead">{{ isChinese ? '无需注册，立即生成一次性邮箱地址。用于接收注册确认、登录验证码和临时通知，减少真实邮箱暴露与后续垃圾邮件。' : 'Create a disposable email address instantly, without signing up. Receive confirmations, login codes and temporary messages while keeping your primary inbox private.' }}</p>
+        <a class="jump-link" href="#mailbox">{{ isChinese ? '立即创建临时邮箱 ↓' : 'Create a temporary email ↓' }}</a>
       </header>
 
       <div class="seo-grid">
         <article class="seo-card">
-          <span class="step">01</span><h2>生成专属邮箱地址</h2>
-          <p>打开页面即可创建临时邮箱。复制地址并粘贴到需要验证邮箱的网站或应用。</p>
+          <span class="step">01</span><h2>{{ isChinese ? '生成专属邮箱地址' : 'Get a temporary address' }}</h2>
+          <p>{{ isChinese ? '打开页面即可创建临时邮箱。复制地址并粘贴到需要验证邮箱的网站或应用。' : 'Generate an address, copy it, and use it where a website or app asks you to verify an email.' }}</p>
         </article>
         <article class="seo-card">
-          <span class="step">02</span><h2>等待邮件自动到达</h2>
-          <p>返回收件箱查看验证码、确认链接和其他来信；需要时可手动刷新收件箱。</p>
+          <span class="step">02</span><h2>{{ isChinese ? '等待邮件自动到达' : 'Wait for your email' }}</h2>
+          <p>{{ isChinese ? '返回收件箱查看验证码、确认链接和其他来信；需要时可手动刷新收件箱。' : 'Check your inbox for verification codes, confirmation links and other messages. Refresh whenever you need.' }}</p>
         </article>
         <article class="seo-card">
-          <span class="step">03</span><h2>完成验证后及时清理</h2>
-          <p>临时邮箱适合短期、非重要用途。请勿用于银行、政府服务、账号找回或长期通信。</p>
+          <span class="step">03</span><h2>{{ isChinese ? '完成验证后及时清理' : 'Use it for short-term tasks' }}</h2>
+          <p>{{ isChinese ? '临时邮箱适合短期、非重要用途。请勿用于银行、政府服务、账号找回或长期通信。' : 'Temporary email is for short-term, nonessential use. Avoid banking, government services, account recovery and long-term communication.' }}</p>
         </article>
       </div>
 
       <div class="seo-columns">
         <article>
-          <h2>为什么使用一次性邮箱？</h2>
-          <p>注册、下载或测试服务时，临时邮箱可以帮助你把一次性验证与日常通信分开。它适用于网站注册测试、短期下载验证和开发者测试流程，让主要邮箱少一些不必要的订阅和通知。</p>
+          <h2>{{ isChinese ? '为什么使用一次性邮箱？' : 'Why use a disposable email?' }}</h2>
+          <p>{{ isChinese ? '注册、下载或测试服务时，临时邮箱可以帮助你把一次性验证与日常通信分开。它适用于网站注册测试、短期下载验证和开发者测试流程，让主要邮箱少一些不必要的订阅和通知。' : 'Use a disposable inbox to keep one-time verifications separate from everyday email. It can help with signup testing, short-term downloads and development workflows, and reduce unwanted subscriptions in your primary inbox.' }}</p>
           <ul>
-            <li>免费在线使用，无需创建账户</li>
-            <li>快速接收邮箱验证码与确认邮件</li>
-            <li>适配桌面与手机浏览器</li>
-            <li>适合短期收件，不建议用于重要账户</li>
+            <li>{{ isChinese ? '免费在线使用，无需创建账户' : 'Free to use, no account required' }}</li>
+            <li>{{ isChinese ? '快速接收邮箱验证码与确认邮件' : 'Receive verification codes and confirmations' }}</li>
+            <li>{{ isChinese ? '适配桌面与手机浏览器' : 'Works on desktop and mobile' }}</li>
+            <li>{{ isChinese ? '适合短期收件，不建议用于重要账户' : 'For short-term messages, not important accounts' }}</li>
           </ul>
         </article>
         <aside class="privacy-note">
-          <h2>使用前请了解</h2>
-          <p>临时邮箱不适合接收敏感信息或长期保存的邮件。不要用它注册需要找回、续费或承载个人资料的重要账号。请遵守当地法律及目标网站的服务条款。</p>
+          <h2>{{ isChinese ? '使用前请了解' : 'Before you use temporary email' }}</h2>
+          <p>{{ isChinese ? '临时邮箱不适合接收敏感信息或长期保存的邮件。不要用它注册需要找回、续费或承载个人资料的重要账号。请遵守当地法律及目标网站的服务条款。' : 'Do not use a temporary inbox for sensitive information or long-term storage. Avoid accounts that need recovery, renewals or personal records. Follow local laws and the target site\\'s terms.' }}</p>
         </aside>
       </div>
 
       <div class="seo-faq">
-        <h2>常见问题</h2>
-        <details><summary>临时邮箱可以接收验证码吗？</summary><p>可以尝试接收发往当前邮箱地址的验证码和确认邮件。不同网站可能会限制一次性邮箱，是否接受由对方平台决定。</p></details>
-        <details><summary>使用临时邮箱需要注册吗？</summary><p>当前页面提供免注册的临时收件体验。按页面提示生成地址并查看收件箱即可。</p></details>
-        <details><summary>临时邮箱适合绑定重要账号吗？</summary><p>不适合。临时邮箱可能会失效或被清理，请使用你能长期访问的个人邮箱处理重要账号、密码重置和账单通知。</p></details>
-        <details><summary>邮件多久会删除？</summary><p>邮箱及邮件的保留和清理规则以服务实际设置为准。请勿把临时收件箱当作长期邮件存储空间。</p></details>
+        <h2>{{ isChinese ? '常见问题' : 'Frequently asked questions' }}</h2>
+        <details><summary>{{ isChinese ? '临时邮箱可以接收验证码吗？' : 'Can I receive verification codes?' }}</summary><p>{{ isChinese ? '可以尝试接收发往当前邮箱地址的验证码和确认邮件。不同网站可能会限制一次性邮箱，是否接受由对方平台决定。' : 'You can receive codes and confirmation emails sent to the address. Some websites block disposable email providers, so acceptance depends on that service.' }}</p></details>
+        <details><summary>{{ isChinese ? '使用临时邮箱需要注册吗？' : 'Do I need to sign up?' }}</summary><p>{{ isChinese ? '当前页面提供免注册的临时收件体验。按页面提示生成地址并查看收件箱即可。' : 'No. Generate an address on this page and check the inbox.' }}</p></details>
+        <details><summary>{{ isChinese ? '临时邮箱适合绑定重要账号吗？' : 'Should I use it for an important account?' }}</summary><p>{{ isChinese ? '不适合。临时邮箱可能会失效或被清理，请使用你能长期访问的个人邮箱处理重要账号、密码重置和账单通知。' : 'No. Temporary addresses may expire or be cleared. Use an inbox you control long-term for important accounts, password resets and billing.' }}</p></details>
+        <details><summary>{{ isChinese ? '邮件多久会删除？' : 'When are emails deleted?' }}</summary><p>{{ isChinese ? '邮箱及邮件的保留和清理规则以服务实际设置为准。请勿把临时收件箱当作长期邮件存储空间。' : 'Retention depends on the service\\'s current settings. Do not use a temporary inbox for long-term email storage.' }}</p></details>
       </div>
     </section>
-    <footer class="seo-footer">599770.xyz · 免费临时邮箱与一次性邮箱收件箱</footer>
+    <footer class="seo-footer">{{ isChinese ? '599770.xyz · 免费临时邮箱与一次性邮箱收件箱' : '599770.xyz · Free temporary email and disposable inbox' }}</footer>
   </div>
 </template>
 
