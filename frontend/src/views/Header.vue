@@ -210,9 +210,9 @@ const menuOptions = computed(() => [
 ]);
 
 useHead({
-    title: () => openSettings.value.title || t('title'),
+    title: () => t('title'),
     meta: [
-        { name: "description", content: openSettings.value.description || t('title') },
+        { name: "description", content: t('title') },
     ]
 });
 
@@ -233,7 +233,7 @@ onMounted(async () => {
     <div>
         <n-page-header>
             <template #title>
-                <h3>{{ openSettings.title || t('title') }}</h3>
+                <h3>{{ t('title') }}</h3>
             </template>
             <template #avatar>
                 <div @click="logoClick">
