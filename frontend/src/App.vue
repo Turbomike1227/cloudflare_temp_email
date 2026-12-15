@@ -27,7 +27,7 @@ const localeConfig = computed(() => getNaiveLocaleConfig(isSupportedLocale(local
 const direction = computed(() => getLocaleDirection(isSupportedLocale(locale.value) ? locale.value : DEFAULT_LOCALE))
 const rtlConfig = computed(() => direction.value === 'rtl' ? naiveRtl : undefined)
 const ARABIC_FONT_FAMILY = "'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif"
-const themeOverrides = computed(() => direction.value === 'rtl' ? { common: { fontFamily: ARABIC_FONT_FAMILY } } : undefined)
+const themeOverrides = computed(() => ({ common: { primaryColor: '#0d8b82', primaryColorHover: '#08776f', primaryColorPressed: '#06645e', borderRadius: '12px', ...(direction.value === 'rtl' ? { fontFamily: ARABIC_FONT_FAMILY } : {}) } }))
 const isMobile = useIsMobile()
 const showSideMargin = computed(() => !isMobile.value && useSideMargin.value);
 const showAd = computed(() => !isMobile.value && adClient && adSlot);
@@ -95,7 +95,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <n-config-provider :locale="localeConfig.locale" :date-locale="localeConfig.dateLocale" :theme="theme" :theme-overrides="themeOverrides" :rtl="rtlConfig">
+  <n-config-provider class="app-theme" :data-theme="isDark ? 'dark' : 'light'" :locale="localeConfig.locale" :date-locale="localeConfig.dateLocale" :theme="theme" :theme-overrides="themeOverrides" :rtl="rtlConfig">
     <n-global-style />
     <n-spin description="loading..." :show="loading">
       <n-notification-provider container-style="margin-top: 60px;">
@@ -134,6 +134,14 @@ onMounted(async () => {
 
 
 <style>
+body { min-height: 100vh; margin: 0; background: radial-gradient(ellipse at 8% 2%, #d9f2ee 0, transparent 30%), radial-gradient(ellipse at 95% 12%, #e3eafe 0, transparent 28%), #f5f8fc; }
+.app-theme { min-height: 100vh; --site-surface: rgba(255,255,255,.88); --site-border: #e0e8f1; }
+.app-theme .n-layout, .app-theme .n-layout-header { background: transparent; }
+.app-theme .n-card { border: 1px solid var(--site-border); border-radius: 16px; box-shadow: 0 8px 28px rgba(30,55,90,.055); }
+.app-theme .n-page-header { margin: 12px; padding: 12px 16px; border: 1px solid var(--site-border); border-radius: 16px; background: var(--site-surface); box-shadow: 0 6px 22px rgba(30,55,90,.045); }
+.app-theme[data-theme="dark"] { --site-surface: rgba(28,35,48,.94); --site-border: #343f51; }
+body:has(.app-theme[data-theme="dark"]) { background: radial-gradient(ellipse at 8% 2%, #183b3c 0, transparent 32%), radial-gradient(ellipse at 95% 12%, #252d49 0, transparent 30%), #141a24; color-scheme: dark; }
+.app-theme[data-theme="dark"] .n-card, .app-theme[data-theme="dark"] .n-page-header { box-shadow: 0 8px 28px rgba(0,0,0,.16); }
 html:lang(ar) body {
   font-family: 'Noto Sans Arabic', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
   line-height: 1.7;
