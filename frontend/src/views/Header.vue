@@ -237,7 +237,7 @@ onMounted(async () => {
             </template>
             <template #avatar>
                 <div @click="logoClick">
-                    <n-avatar class="header-logo" src="/logo.png" />
+                    <n-avatar class="header-logo" src="/logo.svg" />
                 </div>
             </template>
             <template #extra>
