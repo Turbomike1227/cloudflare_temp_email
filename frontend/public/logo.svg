@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Temporary email">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="112" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#20b6a5"/><stop offset="1" stop-color="#2368d8"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="37" y1="38" x2="88" y2="91" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#dff7f4"/>
+    </linearGradient>
+    <filter id="shadow" x="20" y="28" width="92" height="76" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#123f70" flood-opacity=".24"/>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="34" fill="url(#bg)"/>
+  <circle cx="102" cy="27" r="11" fill="#ffd66e"/>
+  <path d="M101 9v7m0 22v7m18-18h-7m-22 0h-7m31-13-5 5m-16 16-5 5m26 0-5-5m-16-16-5-5" stroke="#fff2bd" stroke-width="3" stroke-linecap="round"/>
+  <g filter="url(#shadow)">
+    <rect x="24" y="37" width="80" height="58" rx="15" fill="url(#paper)"/>
+    <path d="m29 45 35 27 35-27" fill="none" stroke="#168b8c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m29 87 23-20m47 20L76 67" fill="none" stroke="#62c9bd" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <circle cx="24" cy="30" r="4" fill="#c8fff1"/><circle cx="109" cy="93" r="4" fill="#c8fff1"/>
+</svg>
