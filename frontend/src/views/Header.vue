@@ -1,6 +1,7 @@
 <script setup>
 import { ref, h, computed, onMounted } from 'vue'
 import { useScopedI18n } from '@/i18n/app'
+import { useI18n } from 'vue-i18n'
 import { useHead } from '@unhead/vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { useIsMobile } from '../utils/composables'
@@ -29,6 +30,12 @@ const {
 const route = useRoute()
 const router = useRouter()
 const isMobile = useIsMobile()
+const { locale } = useI18n({ useScope: 'global' })
+const isChineseLocale = computed(() => String(locale.value).startsWith('zh'))
+const searchTitle = computed(() => isChineseLocale.value ? '临时邮箱 - 免费一次性电子邮件，无需注册 | 599770.xyz' : 'Free Temporary Email - Disposable Inbox, No Sign Up | 599770.xyz')
+const searchDescription = computed(() => isChineseLocale.value
+    ? '免费临时邮箱，无需注册即可生成一次性邮箱地址，在线接收验证码、注册确认和临时邮件。保护真实邮箱，减少垃圾邮件。适合短期注册、下载验证与开发测试。'
+    : 'Create a free temporary email address with no sign up. Receive verification codes, signup confirmations and one-time messages online. Keep your real inbox private and reduce spam.');
 
 const showMobileMenu = ref(false)
 const menuValue = computed(() => {
@@ -210,9 +217,11 @@ const menuOptions = computed(() => [
 ]);
 
 useHead({
-    title: () => t('title'),
+    title: () => searchTitle.value,
     meta: [
-        { name: "description", content: t('title') },
+        { name: "description", content: searchDescription.value },
+        { property: 'og:title', content: searchTitle.value },
+        { property: 'og:description', content: searchDescription.value },
     ]
 });
 
