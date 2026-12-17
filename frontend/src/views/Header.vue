@@ -1,7 +1,6 @@
 <script setup>
 import { ref, h, computed, onMounted } from 'vue'
 import { useScopedI18n } from '@/i18n/app'
-import { useI18n } from 'vue-i18n'
 import { useHead } from '@unhead/vue'
 import { useRoute, useRouter, RouterLink } from 'vue-router'
 import { useIsMobile } from '../utils/composables'
@@ -30,7 +29,6 @@ const {
 const route = useRoute()
 const router = useRouter()
 const isMobile = useIsMobile()
-const { locale } = useI18n({ useScope: 'global' })
 const isChineseLocale = computed(() => String(locale.value).startsWith('zh'))
 const searchTitle = computed(() => isChineseLocale.value ? '临时邮箱 - 免费一次性电子邮件，无需注册 | 599770.xyz' : 'Free Temporary Email - Disposable Inbox, No Sign Up | 599770.xyz')
 const searchDescription = computed(() => isChineseLocale.value
